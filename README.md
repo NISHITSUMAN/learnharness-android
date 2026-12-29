@@ -24,9 +24,18 @@ The Android app packages LearnHarness's existing learning engine and interface i
 
 This adaptation adds no API-key billing or paid service. Your chosen provider may have its own account, subscription or usage terms. Records and provider connections are kept in the app's private storage; uninstalling the app erases them.
 
-## Build and install
+## Download and install
 
-See [Android build and installation](docs/android.md) for Linux prerequisites, source setup, install steps and known limits. The current project provides a debug-signed direct-install build process; it is not a Play Store release.
+### 1. Direct APK Download (Recommended)
+Download **`Learn Harness APK`** directly from the [Releases](https://github.com/vyas-devgna/learnharness-android/releases) page, allow installation from unknown sources in your phone's settings if prompted, and install it directly—no computer or Termux required.
+
+### 2. Build Automatically via GitHub Actions
+To compile your own APK without a Linux PC, fork this repository, enable workflows in the **Actions** tab, and run the **CI** workflow. Once the **Android debug APK** job finishes, download the compiled APK from the run's **Artifacts** section.
+
+### 3. Build & Install Manually from Source
+To compile locally on a Linux machine and install via ADB or file transfer, see the [Android build and installation](docs/android.md) guide for Linux prerequisites, source setup, install steps, and known limits.
+
+> **Note:** This project provides a debug-signed direct-install build process; it is not a Play Store release. Uninstalling the app erases local learning records and provider connections—always export an encrypted backup from **Settings → Backup** before uninstalling or switching builds.
 
 ## Upstream and credits
 
