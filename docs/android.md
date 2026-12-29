@@ -13,14 +13,19 @@ Treat the minimum version as a build target, not a promise that every device has
 
 ## Install
 
-Build the APK using the steps below, or install a copy supplied by the project maintainer. To install a locally built APK over an existing installation while keeping its data, use:
+### 1. Install Pre-Built APK (Recommended)
+Download **`Learn Harness APK`** from the [GitHub Releases](https://github.com) page, copy or open it on your phone, and tap **Install** (allow installation from unknown sources for your browser or file manager if Android prompts you).
+
+### 2. Build via GitHub Actions
+Fork this repository, open the **Actions** tab, enable workflows, and run the **CI** workflow. When the **Android debug APK** job finishes, download the `learnharness-apk` artifact zip, extract it, and install `app-debug.apk` on your phone.
+
+### 3. Manual Local Install (ADB or File Transfer)
+If you build the APK yourself on a Linux machine using the source steps below, copy `android/app/build/outputs/apk/debug/app-debug.apk` to your phone and open it, or install it over an existing installation while keeping its data via ADB:
 
 ```bash
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 adb shell am start -n ai.learnharness.android/.MainActivity
 ```
-
-You can also copy `android/app/build/outputs/apk/debug/app-debug.apk` to the phone and open it there. Android may ask you to allow installation from that file app.
 
 This is a debug-signed direct-install build, not a Play Store release. Android requires an update to use the same signing key as the installed APK. Keep your signing key for future updates; it is not included in this repository. Uninstalling or clearing app storage erases learning records and provider connections.
 
@@ -36,7 +41,7 @@ python3 android/prepare.py
 ./android/gradlew -p android :app:assembleDebug :app:lintDebug
 ```
 
-`android/prepare.py` checks the pinned Termux Node.js 26 runtime and native libraries against `android/runtime/termux-lock.json`. It builds resvg from a checksum-pinned upstream source revision using Rust 1.99.1 and Android NDK 29, with 16 KB ELF page alignment; the Android canvas binary is pinned by the npm lockfile's integrity hash. The packaging step includes the production server and required runtime files, restores Next.js package symlinks, and preserves license notices. It excludes host-platform native binaries. CI inspects every packaged ARM64 ELF library and fails on incorrect machine type, missing app identity, private data paths or ELF segments aligned below 16 KB.
+`android/prepare.py` resolves the current Termux Node.js 26 runtime and native libraries against Termux's live `aarch64` package index, updates `android/runtime/termux-lock.json`, and verifies every `.deb` archive's SHA-256 checksum. It builds resvg from a checksum-pinned upstream source revision using Rust 1.99.1 and Android NDK 29, with 16 KB ELF page alignment; the Android canvas binary is pinned by the npm lockfile's integrity hash. The packaging step includes the production server and required runtime files, restores Next.js package symlinks, and preserves license notices. It excludes host-platform native binaries. CI inspects every packaged ARM64 ELF library and fails on incorrect machine type, missing app identity, private data paths or ELF segments aligned below 16 KB.
 
 ## Android behavior
 
