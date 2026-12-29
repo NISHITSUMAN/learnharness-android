@@ -26,7 +26,8 @@ If you build the APK yourself on a Linux machine using the source steps below, c
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 adb shell am start -n ai.learnharness.android/.MainActivity
 ```
-> **Note:** This project provides a debug-signed direct-install build process; it is not a Play Store release. Uninstalling the app erases local learning records and provider connections—always export an encrypted backup from **Settings → Backup** before uninstalling or switching builds.
+
+This is a debug-signed direct-install build, not a Play Store release. Android requires an update to use the same signing key as the installed APK. Keep your signing key for future updates; it is not included in this repository. Uninstalling or clearing app storage erases learning records and provider connections.
 
 ## Build from source
 
