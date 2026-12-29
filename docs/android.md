@@ -6,7 +6,8 @@ The documented minimum is **Android 13 on ARM64 (`arm64-v8a`)**. Device evidence
 
 | Device and Android version | Evidence |
 | --- | --- |
-| Xiaomi 2411DRN47I, Android 16 | Previously exercised on an earlier build. The current `main` revision has not been rechecked on hardware. |
+| Xiaomi 2411DRN47I, Android 16 | Works Properly on this version|
+| Xiaomi 23128PC33I, Android 15 / HyperOS 2.0 | Works properly in the current version|
 | Other models and Android versions | Not verified. |
 
 Treat the minimum version as a build target, not a promise that every device has been tested.
