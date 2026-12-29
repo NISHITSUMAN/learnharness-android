@@ -4,7 +4,7 @@
 
 <h1 align="center">LearnHarness for Android</h1>
 
-<p align="center">An unofficial, standalone Android adaptation of <a href="https://github.com">LearnHarness</a>, created by <a href="https://github.com">Amos Blomqvist</a>.</p>
+<p align="center">An unofficial, standalone Android adaptation of <a href="https://github.com/amosblomqvist/learnharness">LearnHarness</a>, created by <a href="https://github.com/amosblomqvist">Amos Blomqvist</a>.</p>
 
 The Android app packages LearnHarness's existing learning engine and interface in a native Android host. After installation, it runs on the phone without a computer or a remote LearnHarness server. Model features require internet access and a provider connection configured in Settings.
 
@@ -37,7 +37,7 @@ This adaptation adds no API-key billing or paid service. Your chosen provider ma
 
 LearnHarness's learning engine, web interface and Android app icon come from the upstream project by **Amos Blomqvist**. This repository contains an independent Android adaptation maintained by **Vyas Devgna**. It is not an official release and is not endorsed by the upstream developer. See [CREDITS.md](CREDITS.md) and the [upstream repository](https://github.com).
 
-Showcase thread: [LearnHarness for Android on the upstream repository](https://github.com).
+Showcase thread: [LearnHarness for Android on the upstream repository](https://github.com/amosblomqvist/learnharness/discussions/472).
 
 ## License
 
