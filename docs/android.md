@@ -6,21 +6,20 @@ The documented minimum is **Android 13 on ARM64 (`arm64-v8a`)**. Device evidence
 
 | Device and Android version | Evidence |
 | --- | --- |
-| Xiaomi 2411DRN47I, Android 16 | Works Properly on this version|
-| Xiaomi 23128PC33I, Android 15 / HyperOS 2.0 | Works properly in the current version|
+| Xiaomi 2411DRN47I, Android 16 | Previously exercised on an earlier build. The current `main` revision has not been rechecked on hardware. |
+| Xiaomi 23128PC33I, Android 15 / HyperOS 2.0 | Reported working by the PR #1 author (`AP3A.240905.015.A2` / HyperOS `2.0.209.0.VGQINXM`: debug APK install and local server startup). Not reproduced in CI. |
 | Other models and Android versions | Not verified. |
 
 Treat the minimum version as a build target, not a promise that every device has been tested.
 
 ## Install
 
-### 1. Install Pre-Built APK (Recommended)
-Download **`Learn Harness APK`** from the [GitHub Releases](https://github.com) page, copy or open it on your phone, and tap **Install** (allow installation from unknown sources for your browser or file manager if Android prompts you).
+### 1. Build via GitHub Actions
+No pre-built APK is currently published on the [GitHub Releases](https://github.com/vyas-devgna/learnharness-android/releases) page. Fork this repository, open the **Actions** tab, enable workflows, and run the **CI** workflow. When the **Android debug APK** job finishes, download the `learnharness-apk` artifact zip, extract `app-debug.apk`, copy or open it on your phone, and tap **Install** (allow installation from unknown sources for your browser or file manager if Android prompts you).
 
-### 2. Build via GitHub Actions
-Fork this repository, open the **Actions** tab, enable workflows, and run the **CI** workflow. When the **Android debug APK** job finishes, download the `learnharness-apk` artifact zip, extract it, and install `app-debug.apk` on your phone.
+Because GitHub Actions generates an ephemeral `Android Debug` signing key per run, installing an APK from a newer CI run over an existing install requires uninstalling first (export an encrypted backup from **Settings → Backup** beforehand) unless you build with a persistent signing key.
 
-### 3. Manual Local Install (ADB or File Transfer)
+### 2. Manual Local Install (ADB or File Transfer)
 If you build the APK yourself on a Linux machine using the source steps below, copy `android/app/build/outputs/apk/debug/app-debug.apk` to your phone and open it, or install it over an existing installation while keeping its data via ADB:
 
 ```bash
@@ -42,7 +41,7 @@ python3 android/prepare.py
 ./android/gradlew -p android :app:assembleDebug :app:lintDebug
 ```
 
-`android/prepare.py` resolves the current Termux Node.js 26 runtime and native libraries against Termux's live `aarch64` package index, updates `android/runtime/termux-lock.json`, and verifies every `.deb` archive's SHA-256 checksum. It builds resvg from a checksum-pinned upstream source revision using Rust 1.99.1 and Android NDK 29, with 16 KB ELF page alignment; the Android canvas binary is pinned by the npm lockfile's integrity hash. The packaging step includes the production server and required runtime files, restores Next.js package symlinks, and preserves license notices. It excludes host-platform native binaries. CI inspects every packaged ARM64 ELF library and fails on incorrect machine type, missing app identity, private data paths or ELF segments aligned below 16 KB.
+`android/prepare.py` checks the pinned Termux Node.js 26 runtime and native libraries against `android/runtime/termux-lock.json` and uses a digest-keyed download cache. Running `python3 android/prepare.py --update-lock` refreshes `android/runtime/termux-lock.json` from Termux's `Packages.gz` index after verifying `dists/stable/InRelease` with `gpgv` and `android/runtime/termux-archive-keyring.gpg` (assembled from `termux/termux-packages` `termux-keyring` 3.15), validating filenames/checksums/Node.js major `26.`, and updating the lockfile atomically once all `.deb` downloads verify. It builds resvg from a checksum-pinned upstream source revision using Rust 1.99.1 and Android NDK 29, with 16 KB ELF page alignment; the Android canvas binary is pinned by the npm lockfile's integrity hash. The packaging step includes the production server and required runtime files, restores Next.js package symlinks, and preserves license notices. It excludes host-platform native binaries. CI inspects every packaged ARM64 ELF library and fails on incorrect machine type, missing app identity, private data paths or ELF segments aligned below 16 KB.
 
 ## Android behavior
 
@@ -60,7 +59,7 @@ Desktop-only local CLI providers and Electron's desktop updater are not Android 
 
 ## Checks and limits
 
-The source suite covers the local app capability check, bounded Android demo diagnostics/transport, export picker bridge, draft isolation, atomic JSON writes, runtime-extraction readiness and encrypted backup validation/restore recovery. Android CI runs JVM unit tests, assembles and lints the debug APK, and validates app identity, private-data exclusion and 16 KB ELF alignment. The previous device check exercised installation, provider connection, lesson generation, demos, keyboard resizing, Back navigation and opening the document picker. The picker save/import round trip was not completed, and the current build has not been installed on hardware. A synthetic browser test completed encrypted backup creation, preview and restore. It checked 320 CSS pixels with a simulated 200% root text size; this does not verify Android system font scaling or physical touch dimensions.
+The source suite covers the local app capability check, bounded Android demo diagnostics/transport, export picker bridge, draft isolation, atomic JSON writes, runtime-extraction readiness and encrypted backup validation/restore recovery. Android CI runs JVM unit tests, assembles and lints the debug APK, and validates app identity, private-data exclusion and 16 KB ELF alignment. The previous device check exercised installation, provider connection, lesson generation, demos, keyboard resizing, Back navigation and opening the document picker. The picker save/import round trip was not completed. The PR #1 author reported installing the debug APK and starting the local server on Android 15 (see table above), but the current `main` build has not been rechecked on Android 16 or in an emulator. A synthetic browser test completed encrypted backup creation, preview and restore. It checked 320 CSS pixels with a simulated 200% root text size; this does not verify Android system font scaling or physical touch dimensions.
 
 Local browser sweeps found no page-wide horizontal overflow on Home at 320, 360, 640, 800 and 1024 CSS pixels; Settings at 320, 360, 640 and 800 pixels; and Chains at 320, 360 and 800 pixels. Samples included an 800×480 short-landscape viewport, but do not cover every app surface, phone, tablet, font scale or Android window mode. TalkBack acceptance, release signing and Android 15 background timeout behavior remain unverified.
 

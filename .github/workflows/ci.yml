@@ -50,7 +50,7 @@ jobs:
       - run: npm run build
       - run: node scripts/build-server.mjs
       - name: Install Android native packaging tools
-        run: sudo apt-get update && sudo apt-get install -y binutils libarchive-tools patchelf
+        run: sudo apt-get update && sudo apt-get install -y binutils libarchive-tools patchelf gnupg
       - name: Install pinned Android NDK
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;29.0.14206865"
       - name: Install pinned Rust toolchain
@@ -65,13 +65,14 @@ jobs:
           apk=android/app/build/outputs/apk/debug/app-debug.apk
           test "$("$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" manifest application-id "$apk")" = "ai.learnharness.android"
           python3 android/verify_apk.py --application-id ai.learnharness.android "$apk"
-          python3 -m unittest android.tests.test_verify_apk
+          python3 -m unittest android.tests.test_verify_apk android.tests.test_prepare
       - name: Upload Debug APK
         uses: actions/upload-artifact@v7
         with:
           name: learnharness-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+          retention-days: 14
 
   standalone:
     name: Standalone (${{ matrix.platform }})
@@ -108,4 +109,3 @@ jobs:
       - run: node scripts/smoke-provider-runtime.mjs
       - run: node scripts/build-server.mjs
       - run: node scripts/smoke-server.mjs --electron
-        

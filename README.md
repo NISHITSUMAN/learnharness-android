@@ -26,12 +26,12 @@ This adaptation adds no API-key billing or paid service. Your chosen provider ma
 
 ## Build and install
 
-- **GitHub Releases:** Check the [Releases](https://github.com/vyas-devgna/learnharness-android/releases) page for any published `arm64-v8a` APK (`LearnHarness.apk`), allow installation from unknown sources in your phone's settings if prompted, and install it directly.
+- **GitHub Releases:** No pre-built APK is currently published on the [Releases](https://github.com/vyas-devgna/learnharness-android/releases) page; check there for any future release APKs.
 - **CI Artifact Download:** Open a completed **CI** workflow run on the **Actions** tab, download the **`learnharness-apk`** artifact zip, extract **`app-debug.apk`**, and install it directly on your phone.
 - **Build via GitHub Actions:** Fork this repository, enable workflows in the **Actions** tab, and run the **CI** workflow to build your own **`learnharness-apk`** artifact without a Linux PC.
 - **Build from Source:** See [Android build and installation](docs/android.md) for Linux prerequisites, source setup, install steps, and known limits.
 
-> **Note:** Direct-install builds are signed with debug keys, not a Play Store certificate. CI runs generate ephemeral debug keys—because Android requires updates to match the installed signing key, switching to a build from a different CI run requires exporting an encrypted backup from **Settings → Backup**, uninstalling the existing app (which erases local records and provider connections), and installing the new **`LearnHarness.apk`**.
+> **Note:** Direct-install builds are signed with debug keys, not a Play Store certificate. CI runs generate ephemeral debug keysâ€”because Android requires updates to match the installed signing key, switching to a build from a different CI run requires exporting an encrypted backup from **Settings â†’ Backup**, uninstalling the existing app (which erases local records and provider connections), and installing the new **`app-debug.apk`**.
 
 ## Upstream and credits
 
